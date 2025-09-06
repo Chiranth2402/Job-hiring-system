@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Employer Dashboard</h2>
+<form method="POST">
+    <input type="text" name="title" placeholder="Job Title" required><br>
+    <textarea name="description" placeholder="Job Description" required></textarea><br>
+    <button type="submit">Post Job</button>
+</form>
+
+<h3>Your Jobs</h3>
+<ul>
+    {% for job in jobs %}
+        <li>
+            <strong>{{ job.title }}</strong>
+            <a href="{{ url_for('applications', job_id=job.id) }}">View Applications</a>
+        </li>
+    {% else %}
+        <li>No jobs posted yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Applications</h2>
+<ul>
+    {% for app in applications %}
+        <li>
+            Worker ID: {{ app.worker_id }} - Status: {{ app.status }}
+            <a href="{{ url_for('update_application', app_id=app.id, status='Accepted') }}">Accept</a> |
+            <a href="{{ url_for('update_application', app_id=app.id, status='Rejected') }}">Reject</a>
+        </li>
+    {% else %}
+        <li>No applications yet.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

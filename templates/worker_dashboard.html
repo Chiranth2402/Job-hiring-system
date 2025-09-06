@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Worker Dashboard</h2>
+<h3>Available Jobs</h3>
+<ul>
+    {% for job in jobs %}
+        <li>
+            <strong>{{ job.title }}</strong> - {{ job.description }}
+            <a href="{{ url_for('apply', job_id=job.id) }}">Apply</a>
+        </li>
+    {% else %}
+        <li>No jobs available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
